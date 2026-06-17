@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AODAI004.Views.Customers.CustomersPage"
+             Title="مدیریت مشتریان"
+             BackgroundColor="#F0F0F0"
+             FlowDirection="RightToLeft"
+             NavigationPage.HasBackButton="True">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          Padding="10"
+          RowSpacing="10">
+
+        <Frame Grid.Row="0"
+               BackgroundColor="#512BD4"
+               CornerRadius="10"
+               Padding="12"
+               HasShadow="False">
+            <VerticalStackLayout>
+                <Label Text="👥 مدیریت مشتریان"
+                       TextColor="White"
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+                <Label x:Name="FilterInfoLabel"
+                       Text="لیست مشتریان"
+                       TextColor="#D4D4FF"
+                       FontSize="12"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Grid.Row="1"
+               BackgroundColor="White"
+               CornerRadius="10"
+               Padding="10"
+               HasShadow="True">
+            <VerticalStackLayout Spacing="8">
+                <Button Text="➕ مشتری جدید"
+                        BackgroundColor="#28A745"
+                        TextColor="White"
+                        CornerRadius="8"
+                        HeightRequest="45"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        Clicked="OnAddCustomerClicked"/>
+                
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Text="📥 Import Excel"
+                            BackgroundColor="#17A2B8"
+                            TextColor="White"
+                            CornerRadius="8"
+                            HeightRequest="40"
+                            FontSize="12"
+                            Clicked="OnImportExcelClicked"/>
+                    
+                    <Button Text="📤 Export Excel"
+                            BackgroundColor="#FFC107"
+                            TextColor="White"
+                            CornerRadius="8"
+                            HeightRequest="40"
+                            FontSize="12"
+                            Clicked="OnExportExcelClicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Grid.Row="2"
+               BackgroundColor="White"
+               CornerRadius="10"
+               Padding="10"
+               HasShadow="True">
+            <SearchBar x:Name="SearchBar"
+                       Placeholder="جستجو در نام، کد ملی/اقتصادی، تلفن..."
+                       BackgroundColor="#F5F5F5"
+                       TextColor="#222222"
+                       PlaceholderColor="#888888"
+                       HeightRequest="40"
+                       TextChanged="OnSearchTextChanged"/>
+        </Frame>
+
+        <Frame Grid.Row="3"
+               BackgroundColor="White"
+               CornerRadius="10"
+               Padding="10"
+               HasShadow="True">
+            <CollectionView x:Name="CustomersCollectionView"
+                            SelectionMode="None">
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="20">
+                        <Label Text="📭 هیچ مشتری یافت نشد"
+                               FontSize="14"
+                               TextColor="#666666"
+                               HorizontalOptions="Center"/>
+                        <Button Text="➕ افزودن مشتری جدید"
+                                BackgroundColor="#28A745"
+                                TextColor="White"
+                                CornerRadius="8"
+                                HeightRequest="40"
+                                FontSize="12"
+                                WidthRequest="150"
+                                HorizontalOptions="Center"
+                                Margin="0,10"
+                                Clicked="OnAddCustomerClicked"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#E0E0E0"
+                               CornerRadius="8"
+                               Padding="10"
+                               Margin="0,4"
+                               HasShadow="False"
+                               BackgroundColor="White">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                                <Label Grid.Column="0"
+                                       Text="{Binding CustomerID}"
+                                       FontSize="12"
+                                       TextColor="#666666"
+                                       WidthRequest="40"
+                                       VerticalOptions="Center"/>
+                                
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding DisplayName}"
+                                           FontSize="14"
+                                           FontAttributes="Bold"
+                                           TextColor="#333333"/>
+                                    <Label Text="{Binding Code}"
+                                           FontSize="11"
+                                           TextColor="#666666"/>
+                                    <Label Text="{Binding CustomerTypeText}"
+                                           FontSize="10"
+                                           TextColor="{Binding CustomerTypeColor}"/>
+                                </VerticalStackLayout>
+                                
+                                <Button Grid.Column="2"
+                                        Text="✏️"
+                                        BackgroundColor="#FFC107"
+                                        TextColor="White"
+                                        CornerRadius="5"
+                                        WidthRequest="40"
+                                        HeightRequest="35"
+                                        CommandParameter="{Binding CustomerID}"
+                                        Clicked="OnEditClicked"/>
+                                        
+                                <Button Grid.Column="3"
+                                        Text="🗑️"
+                                        BackgroundColor="#DC3545"
+                                        TextColor="White"
+                                        CornerRadius="5"
+                                        WidthRequest="40"
+                                        HeightRequest="35"
+                                        CommandParameter="{Binding CustomerID}"
+                                        Clicked="OnDeleteClicked"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Frame>
+
+    </Grid>
+</ContentPage>

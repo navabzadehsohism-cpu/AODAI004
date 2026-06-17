@@ -1,0 +1,461 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AODAI004.Views.Customers.AddEditCustomerPage"
+             Title="مشتری"
+             BackgroundColor="#F0F0F0"
+             FlowDirection="RightToLeft"
+             NavigationPage.HasBackButton="True">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="10">
+
+            <!-- انتخاب نوع مشتری -->
+            <Frame BackgroundColor="White"
+                   CornerRadius="10"
+                   Padding="12"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="نوع مشتری" 
+                           FontSize="14" 
+                           FontAttributes="Bold" 
+                           TextColor="#333333"/>
+                    
+                    <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                        <Button x:Name="IndividualButton"
+                                Text="👤 حقیقی"
+                                BackgroundColor="#28A745"
+                                TextColor="White"
+                                CornerRadius="10"
+                                WidthRequest="130"
+                                HeightRequest="50"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                Clicked="OnIndividualClicked"/>
+                        
+                        <Button x:Name="LegalButton"
+                                Text="🏢 حقوقی"
+                                BackgroundColor="#6C757D"
+                                TextColor="White"
+                                CornerRadius="10"
+                                WidthRequest="130"
+                                HeightRequest="50"
+                                FontSize="14"
+                                FontAttributes="Bold"
+                                Clicked="OnLegalClicked"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+          <!-- ==================================================== -->
+<!-- بخش سخا (فقط برای حقیقی) -->
+<!-- ==================================================== -->
+<Frame x:Name="SakaFrame"
+       BackgroundColor="White"
+       CornerRadius="10"
+       Padding="12"
+       HasShadow="True"
+       IsVisible="True">
+    <VerticalStackLayout Spacing="8">
+        <Label Text="📋 بخش سخا" 
+               FontSize="14" 
+               FontAttributes="Bold" 
+               TextColor="#512BD4"/>
+
+        <Label Text="کد ملی *" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="NationalCodeEntry" 
+               Placeholder="کد ملی ۱۰ رقمی"
+               MaxLength="10"
+               Keyboard="Numeric"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="نام و نام خانوادگی *" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="SakaFullNameEntry" 
+               Placeholder="نام و نام خانوادگی"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="شماره همراه سخا" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="SakaPhoneEntry" 
+               Placeholder="شماره همراه"
+               Keyboard="Telephone"
+               MaxLength="11"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="شماره ثابت سخا" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="SakaLandlineEntry" 
+               Placeholder="شماره ثابت"
+               Keyboard="Telephone"
+               MaxLength="11"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="ایمیل" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="SakaEmailEntry" 
+               Placeholder="ایمیل"
+               Keyboard="Email"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="شماره شناسنامه" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="IdNumberEntry" 
+               Placeholder="شماره شناسنامه"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="صادره" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="IssuePlaceEntry" 
+               Placeholder="محل صدور"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="نام پدر" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="FatherNameEntry" 
+               Placeholder="نام پدر"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="تاریخ تولد" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="BirthDateEntry" 
+               Placeholder="مثال: ۱۳۷۰/۰۱/۱۵"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="کد پستی سخا" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="SakaPostalCodeEntry" 
+               Placeholder="کد پستی ۱۰ رقمی"
+               MaxLength="10"
+               Keyboard="Numeric"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="استان سخا" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="ProvinceEntry" 
+               Placeholder="استان"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="شهر/شهرستان سخا" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="CityEntry" 
+               Placeholder="شهر/شهرستان"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="آدرس طبق سخا" FontSize="12" TextColor="#333333"/>
+        <Editor x:Name="SakaAddressEditor" 
+                Placeholder="آدرس کامل"
+                BackgroundColor="#F5F5F5"
+                TextColor="#222222"
+                PlaceholderColor="#888888"
+                HeightRequest="80"/>
+    </VerticalStackLayout>
+</Frame>
+
+           <!-- ==================================================== -->
+<!-- بخش حقوقی -->
+<!-- ==================================================== -->
+<Frame x:Name="LegalFrame"
+       BackgroundColor="White"
+       CornerRadius="10"
+       Padding="12"
+       HasShadow="True"
+       IsVisible="False">
+    <VerticalStackLayout Spacing="8">
+        <Label Text="🏢 اطلاعات حقوقی" 
+               FontSize="14" 
+               FontAttributes="Bold" 
+               TextColor="#28A745"/>
+
+        <Label Text="نام شرکت *" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="CompanyNameEntry" 
+               Placeholder="نام شرکت"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="کد اقتصادی *" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="EconomicCodeEntry" 
+               Placeholder="کد اقتصادی"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="شماره ثبت" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="RegistrationNumberEntry" 
+               Placeholder="شماره ثبت"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="شماره همراه" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="MobileEntry" 
+               Placeholder="شماره همراه"
+               Keyboard="Telephone"
+               MaxLength="11"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="شماره ثابت" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="LandlineEntry" 
+               Placeholder="شماره ثابت"
+               Keyboard="Telephone"
+               MaxLength="11"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="شماره فکس" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="FaxNumberEntry" 
+               Placeholder="شماره فکس"
+               Keyboard="Telephone"
+               MaxLength="11"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="ایمیل" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="EmailEntry" 
+               Placeholder="ایمیل"
+               Keyboard="Email"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="کشور" FontSize="12" TextColor="#333333"/>
+        <Entry x:Name="CountryEntry" 
+               Placeholder="کشور"
+               BackgroundColor="#F5F5F5"
+               TextColor="#222222"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+
+        <Label Text="آدرس" FontSize="12" TextColor="#333333"/>
+        <Editor x:Name="LegalAddressEditor" 
+                Placeholder="آدرس"
+                BackgroundColor="#F5F5F5"
+                TextColor="#222222"
+                PlaceholderColor="#888888"
+                HeightRequest="80"/>
+    </VerticalStackLayout>
+</Frame>
+
+            <!-- بخش فرم درخواست -->
+            <Frame x:Name="RequestFrame"
+                   BackgroundColor="White"
+                   CornerRadius="10"
+                   Padding="12"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="📝 بخش فرم درخواست" 
+                           FontSize="14" 
+                           FontAttributes="Bold" 
+                           TextColor="#17A2B8"/>
+
+                    <Label Text="شماره تماس" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="RequestMobileEntry" 
+                           Placeholder="شماره تماس"
+                           Keyboard="Telephone"
+                           MaxLength="11"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <Label Text="شماره ثابت" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="RequestPhoneEntry" 
+                           Placeholder="شماره ثابت"
+                           Keyboard="Telephone"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <Label Text="کد پستی" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="RequestPostalCodeEntry" 
+                           Placeholder="کد پستی"
+                           MaxLength="10"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <Label Text="آدرس" FontSize="12" TextColor="#333333"/>
+                    <Editor x:Name="RequestAddressEditor" 
+                            Placeholder="آدرس"
+                            BackgroundColor="#F5F5F5"
+                            TextColor="#222222"
+                            PlaceholderColor="#888888"
+                            HeightRequest="80"/>
+
+                    <Label Text="توضیحات" FontSize="12" TextColor="#333333"/>
+                    <Editor x:Name="DescriptionEditor" 
+                            Placeholder="توضیحات"
+                            BackgroundColor="#F5F5F5"
+                            TextColor="#222222"
+                            PlaceholderColor="#888888"
+                            HeightRequest="80"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- بخش وکیل -->
+            <Frame x:Name="LawyerFrame"
+                   BackgroundColor="White"
+                   CornerRadius="10"
+                   Padding="12"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="⚖️ بخش وکیل" 
+                           FontSize="14" 
+                           FontAttributes="Bold" 
+                           TextColor="#FFC107"/>
+
+                    <Label Text="نام خانوادگی وکیل" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="LawyerFullNameEntry" 
+                           Placeholder="نام خانوادگی وکیل"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <Label Text="شماره وکیل" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="LawyerPhoneEntry" 
+                           Placeholder="شماره وکیل"
+                           Keyboard="Telephone"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <Label Text="شناسه سند" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="DocumentIdEntry" 
+                           Placeholder="شناسه سند"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <Label Text="رمز تصدیق" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="VerificationCodeEntry" 
+                           Placeholder="رمز تصدیق"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ======================================== -->
+            <!-- بخش سایر جدید -->
+            <!-- ======================================== -->
+            <Frame x:Name="OtherFrame"
+                   BackgroundColor="White"
+                   CornerRadius="10"
+                   Padding="12"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🔧 بخش سایر" 
+                           FontSize="14" 
+                           FontAttributes="Bold" 
+                           TextColor="#6C757D"/>
+
+                    <!-- موارد خاص -->
+                    <Label Text="موارد خاص" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="SpecialCasesEntry" 
+                           Placeholder="توضیحات موارد خاص"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <!-- درصد جانبازی -->
+                    <Label Text="درصد جانبازی" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="VeteranPercentEntry" 
+                           Placeholder="مثال: 25"
+                           MaxLength="20"
+                           Keyboard="Numeric"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <!-- نوع معلولیت -->
+                    <Label Text="نوع معلولیت" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="DisabilityTypeEntry" 
+                           Placeholder="مثال: جسمی، حرکتی، ذهنی، ..."
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <!-- بیماری خاص -->
+                    <Label Text="بیماری خاص" FontSize="12" TextColor="#333333"/>
+                    <Entry x:Name="SpecialDiseaseEntry" 
+                           Placeholder="نام بیماری خاص"
+                           BackgroundColor="#F5F5F5"
+                           TextColor="#222222"
+                           PlaceholderColor="#888888"
+                           HeightRequest="40"/>
+
+                    <!-- ایثارگر -->
+                    <Grid ColumnDefinitions="Auto,*,Auto,*" ColumnSpacing="10">
+                        <CheckBox x:Name="IsSacredDefenderCheck" 
+                                  Grid.Column="0" 
+                                  VerticalOptions="Center"/>
+                        <Label Text="ایثارگر" 
+                               Grid.Column="1" 
+                               FontSize="12" 
+                               TextColor="#333333" 
+                               VerticalOptions="Center"/>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- دکمه ذخیره -->
+            <Button Text="💾 ذخیره اطلاعات"
+                    BackgroundColor="#28A745"
+                    TextColor="White"
+                    CornerRadius="8"
+                    HeightRequest="50"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    Clicked="OnSaveClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

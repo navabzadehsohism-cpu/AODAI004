@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AODAI004.Views.UsersManagementPage"
+             Title="مدیریت کاربران"
+             BackgroundColor="#F0F0F0"
+             FlowDirection="RightToLeft"
+             NavigationPage.HasBackButton="False">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="10">
+
+            <Frame BackgroundColor="White"
+                   CornerRadius="10"
+                   Padding="15"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label x:Name="FormTitleLabel"
+                           Text="➕ ثبت کاربر جدید"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="#333333"
+                           HorizontalOptions="Center"/>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="نام کاربری*" TextColor="#333333" FontSize="13" FontAttributes="Bold"/>
+                            <Entry x:Name="UsernameEntry" 
+                                   Placeholder="نام کاربری"
+                                   BackgroundColor="#F5F5F5"
+                                   TextColor="#222222"
+                                   HeightRequest="40"/>
+
+                            <Label Text="نام و نام خانوادگی*" TextColor="#333333" FontSize="13" FontAttributes="Bold"/>
+                            <Entry x:Name="FullNameEntry" 
+                                   Placeholder="نام و نام خانوادگی"
+                                   BackgroundColor="#F5F5F5"
+                                   TextColor="#222222"
+                                   HeightRequest="40"/>
+
+                            <Label Text="کد ملی* (10 رقم)" TextColor="#333333" FontSize="13" FontAttributes="Bold"/>
+                            <Entry x:Name="NationalCodeEntry" 
+                                   Placeholder="کد ملی 10 رقمی"
+                                   MaxLength="10"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="#F5F5F5"
+                                   TextColor="#222222"
+                                   HeightRequest="40"/>
+
+                            <Label Text="تلفن" TextColor="#333333" FontSize="13"/>
+                            <Entry x:Name="PhoneEntry" 
+                                   Placeholder="تلفن"
+                                   MaxLength="11"
+                                   Keyboard="Telephone"
+                                   BackgroundColor="#F5F5F5"
+                                   TextColor="#222222"
+                                   HeightRequest="40"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="رمز عبور*" TextColor="#333333" FontSize="13" FontAttributes="Bold"/>
+                            <Entry x:Name="PasswordEntry" 
+                                   Placeholder="رمز عبور"
+                                   IsPassword="True"
+                                   BackgroundColor="#F5F5F5"
+                                   TextColor="#222222"
+                                   HeightRequest="40"/>
+
+                            <Label Text="تکرار رمز عبور*" TextColor="#333333" FontSize="13" FontAttributes="Bold"/>
+                            <Entry x:Name="ConfirmPasswordEntry" 
+                                   Placeholder="تکرار رمز عبور"
+                                   IsPassword="True"
+                                   BackgroundColor="#F5F5F5"
+                                   TextColor="#222222"
+                                   HeightRequest="40"/>
+
+                            <Label Text="سطح دسترسی*" TextColor="#333333" FontSize="13" FontAttributes="Bold"/>
+                            <Picker x:Name="AccessLevelPicker" 
+                                    Title="انتخاب سطح دسترسی"
+                                    BackgroundColor="#F5F5F5"
+                                    HeightRequest="40"/>
+
+                            <Label Text="مدیریت دسترسی‌ها" TextColor="#333333" FontSize="13" FontAttributes="Bold"/>
+                            <Button x:Name="ManageAccessButton"
+                                    Text="🔐 تنظیم دسترسی‌ها"
+                                    BackgroundColor="#512BD4"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    HeightRequest="45"
+                                    Clicked="OnManageAccessClicked"/>
+
+                            <Label Text="ایمیل" TextColor="#333333" FontSize="13"/>
+                            <Entry x:Name="EmailEntry" 
+                                   Placeholder="ایمیل"
+                                   Keyboard="Email"
+                                   BackgroundColor="#F5F5F5"
+                                   TextColor="#222222"
+                                   HeightRequest="40"/>
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                x:Name="SubmitButton"
+                                Text="ثبت کاربر"
+                                BackgroundColor="#28A745"
+                                TextColor="White"
+                                FontSize="14"
+                                CornerRadius="8"
+                                HeightRequest="40"
+                                Clicked="OnSubmitClicked"/>
+
+                        <Button Grid.Column="1"
+                                x:Name="CancelButton"
+                                Text="انصراف"
+                                BackgroundColor="#6C757D"
+                                TextColor="White"
+                                FontSize="14"
+                                CornerRadius="8"
+                                HeightRequest="40"
+                                IsVisible="False"
+                                Clicked="OnCancelClicked"/>
+                    </Grid>
+
+                    <Label x:Name="ErrorMessageLabel"
+                           Text=""
+                           TextColor="#DC3545"
+                           FontSize="12"
+                           IsVisible="False"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+           <Frame BackgroundColor="White"
+       CornerRadius="10"
+       Padding="10"
+       HasShadow="True">
+    <SearchBar x:Name="SearchBar"
+               Placeholder="جستجو در نام کاربری، نام یا کد ملی..."
+               BackgroundColor="#F5F5F5"
+               TextColor="Black"
+               PlaceholderColor="#888888"
+               HeightRequest="40"/>
+</Frame>
+
+            <Frame BackgroundColor="White"
+                   CornerRadius="10"
+                   Padding="10"
+                   HasShadow="True"
+                   HeightRequest="450">
+                <CollectionView x:Name="UsersCollectionView"
+                                SelectionMode="Single">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BorderColor="#E0E0E0"
+                                   CornerRadius="8"
+                                   Padding="8"
+                                   Margin="0,3"
+                                   HasShadow="False"
+                                   BackgroundColor="White">
+                                <Grid ColumnDefinitions="35,*,Auto" ColumnSpacing="8">
+
+    <Label Grid.Column="0"
+           Text="{Binding UserID}"
+           FontSize="11"
+           TextColor="#666666"
+           VerticalOptions="Center"
+           HorizontalOptions="Center"/>
+
+    <VerticalStackLayout Grid.Column="1" Spacing="1">
+        <Label Text="{Binding FullName}"
+               FontSize="13"
+               FontAttributes="Bold"
+               TextColor="#333333"/>
+        <Label Text="{Binding Username}"
+               FontSize="10"
+               TextColor="#666666"/>
+        <Label Text="{Binding NationalCode}"
+               FontSize="10"
+               TextColor="#888888"/>
+        <Label Text="{Binding AdminType}"
+               FontSize="9"
+               FontAttributes="Bold"
+               TextColor="{Binding AdminTypeColor}"
+               IsVisible="{Binding IsAdmin}"/>
+    </VerticalStackLayout>
+
+    <HorizontalStackLayout Grid.Column="2"
+                           HorizontalOptions="End"
+                           Spacing="10">
+        <Button Text="✏️"
+                BackgroundColor="#FFC107"
+                TextColor="White"
+                CornerRadius="4"
+                WidthRequest="40"
+                HeightRequest="30"
+                FontSize="11"
+                CommandParameter="{Binding UserID}"
+                Clicked="OnEditClicked"/>
+        <Button Text="🔑"
+                BackgroundColor="#17A2B8"
+                TextColor="White"
+                CornerRadius="4"
+                WidthRequest="40"
+                HeightRequest="30"
+                FontSize="11"
+                CommandParameter="{Binding UserID}"
+                Clicked="OnResetPasswordClicked"/>
+        <Button Text="🗑️"
+                BackgroundColor="#DC3545"
+                TextColor="White"
+                CornerRadius="4"
+                WidthRequest="40"
+                HeightRequest="30"
+                FontSize="11"
+                CommandParameter="{Binding UserID}"
+                Clicked="OnDeleteClicked"/>
+    </HorizontalStackLayout>
+
+</Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Frame>
+
+            <Button x:Name="ActionButton"
+                    Text=""
+                    BackgroundColor="#6C757D"
+                    TextColor="White"
+                    FontSize="14"
+                    CornerRadius="8"
+                    HeightRequest="40"
+                    Clicked="OnActionClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AODAI004.Views.LogsPage"
+             BackgroundColor="#F0F0F0"
+             FlowDirection="RightToLeft"
+             Title="گزارشات لاگ‌های سیستم"
+             NavigationPage.HasBackButton="True">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          RowSpacing="8"
+          Padding="10">
+
+        <!-- Header -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#512BD4"
+               CornerRadius="10"
+               Padding="12"
+               HasShadow="False">
+            <VerticalStackLayout>
+                <Label Text="📋 گزارشات لاگ‌های سیستم"
+                       TextColor="White"
+                       FontSize="16"
+                       FontAttributes="Bold"/>
+                <Label x:Name="FilterInfoLabel"
+                       Text="نمایش همه لاگ‌ها"
+                       TextColor="#D4D4FF"
+                       FontSize="11"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- فیلترها (قابل اسکرول) -->
+        <ScrollView Grid.Row="1"
+                    MaximumHeightRequest="380">
+            <VerticalStackLayout Spacing="8">
+
+                <!-- فیلتر نوع عملیات -->
+                <Frame BackgroundColor="White"
+                       CornerRadius="10"
+                       Padding="10"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="🔍 فیلتر بر اساس نوع عملیات"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#333333"/>
+                        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="6">
+                            <Button x:Name="AllButton"
+                                    Text="همه"
+                                    BackgroundColor="#28A745"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    HeightRequest="30"
+                                    FontSize="11"
+                                    Clicked="OnAllFilterClicked"/>
+                            <Button x:Name="UserActionsButton"
+                                    Text="👥 مدیریت کاربران"
+                                    BackgroundColor="#6C757D"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    HeightRequest="30"
+                                    FontSize="11"
+                                    Clicked="OnUserActionsFilterClicked"/>
+                            <Button x:Name="LoginActionsButton"
+                                    Text="🔓 ورود/خروج"
+                                    BackgroundColor="#6C757D"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    HeightRequest="30"
+                                    FontSize="11"
+                                    Clicked="OnLoginActionsFilterClicked"/>
+                            <Button x:Name="SystemActionsButton"
+                                    Text="⚙️ سیستمی"
+                                    BackgroundColor="#6C757D"
+                                    TextColor="White"
+                                    CornerRadius="6"
+                                    HeightRequest="30"
+                                    FontSize="11"
+                                    Clicked="OnSystemActionsFilterClicked"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- فیلتر تاریخ و زمان شمسی -->
+                <Frame BackgroundColor="White"
+                       CornerRadius="10"
+                       Padding="10"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="📅 فیلتر بر اساس تاریخ و زمان (شمسی)"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#333333"/>
+
+                        <!-- از تاریخ شمسی -->
+                        <Frame BackgroundColor="#E8F5E9"
+                               Padding="8"
+                               CornerRadius="6"
+                               HasShadow="False"
+                               BorderColor="#4CAF50">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="🟢 از تاریخ و ساعت"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#2E7D32"/>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                                    <Frame BackgroundColor="White"
+                                           CornerRadius="4"
+                                           Padding="8"
+                                           HasShadow="False"
+                                           BorderColor="#4CAF50">
+                                        <Grid>
+                                            <Grid.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnStartDateTapped"/>
+                                            </Grid.GestureRecognizers>
+                                            <Label x:Name="StartDateLabel"
+                                                   Text="1403/01/01"
+                                                   TextColor="Black"
+                                                   FontSize="12"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+                                        </Grid>
+                                    </Frame>
+                                    <TimePicker x:Name="StartTimePicker"
+                                                Format="HH:mm:ss"
+                                                FontSize="12"
+                                                BackgroundColor="White"
+                                                TextColor="Black"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- تا تاریخ شمسی -->
+                        <Frame BackgroundColor="#FFEBEE"
+                               Padding="8"
+                               CornerRadius="6"
+                               HasShadow="False"
+                               BorderColor="#F44336">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="🔴 تا تاریخ و ساعت"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       TextColor="#C62828"/>
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                                    <Frame BackgroundColor="White"
+                                           CornerRadius="4"
+                                           Padding="8"
+                                           HasShadow="False"
+                                           BorderColor="#F44336">
+                                        <Grid>
+                                            <Grid.GestureRecognizers>
+                                                <TapGestureRecognizer Tapped="OnEndDateTapped"/>
+                                            </Grid.GestureRecognizers>
+                                            <Label x:Name="EndDateLabel"
+                                                   Text="1403/12/29"
+                                                   TextColor="Black"
+                                                   FontSize="12"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+                                        </Grid>
+                                    </Frame>
+                                    <TimePicker x:Name="EndTimePicker"
+                                                Format="HH:mm:ss"
+                                                FontSize="12"
+                                                BackgroundColor="White"
+                                                TextColor="Black"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <Button Text="🗑️ پاک کردن فیلتر تاریخ"
+                                BackgroundColor="#6C757D"
+                                TextColor="White"
+                                CornerRadius="6"
+                                HeightRequest="30"
+                                FontSize="11"
+                                Clicked="OnClearDateFilterClicked"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- فیلتر کاربر - با جستجو -->
+                <Frame BackgroundColor="White"
+                       CornerRadius="10"
+                       Padding="10"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="👤 فیلتر بر اساس کاربر"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#333333"/>
+                        
+                        <Frame BackgroundColor="#F5F5F5"
+                               Padding="0"
+                               CornerRadius="6"
+                               HasShadow="False"
+                               BorderColor="#512BD4">
+                            <SearchBar x:Name="UserSearchBar"
+                                       Placeholder="جستجوی نام کاربر..."
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="40"
+                                       TextChanged="OnUserSearchTextChanged"/>
+                        </Frame>
+                        
+                        <!-- لیست نتایج جستجو -->
+                        <Frame BackgroundColor="White"
+                               Padding="0"
+                               CornerRadius="6"
+                               HasShadow="False"
+                               BorderColor="#E0E0E0"
+                               IsVisible="False"
+                               x:Name="UserResultsFrame"
+                               HeightRequest="150">
+                            <CollectionView x:Name="UserResultsCollection"
+                                            SelectionMode="Single"
+                                            SelectionChanged="OnUserSelected">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="10" ColumnDefinitions="*,Auto">
+                                            <Label Grid.Column="0" 
+                                                   Text="{Binding FullName}"
+                                                   FontSize="12"
+                                                   TextColor="#333333"/>
+                                            <Label Grid.Column="1"
+                                                   Text="انتخاب"
+                                                   TextColor="#512BD4"
+                                                   FontSize="11"
+                                                   FontAttributes="Bold"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Frame>
+                        
+                        <!-- کاربر انتخاب شده -->
+                        <Frame BackgroundColor="#E8EAF6"
+                               Padding="8"
+                               CornerRadius="6"
+                               HasShadow="False"
+                               IsVisible="False"
+                               x:Name="SelectedUserFrame">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Label x:Name="SelectedUserNameLabel"
+                                       Text=""
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#512BD4"
+                                       VerticalOptions="Center"/>
+                                <Button Text="✖"
+                                        BackgroundColor="#DC3545"
+                                        TextColor="White"
+                                        CornerRadius="4"
+                                        WidthRequest="30"
+                                        HeightRequest="30"
+                                        FontSize="12"
+                                        Clicked="OnClearUserFilterClicked"/>
+                            </Grid>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- دکمه‌های جستجو و خروجی -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Padding="0">
+                    <Button Text="🔍 جستجو"
+                            BackgroundColor="#28A745"
+                            TextColor="White"
+                            CornerRadius="6"
+                            HeightRequest="40"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            Clicked="OnSearchClicked"/>
+                    <Button Text="📥 خروجی CSV"
+                            BackgroundColor="#17A2B8"
+                            TextColor="White"
+                            CornerRadius="6"
+                            HeightRequest="40"
+                            FontSize="13"
+                            FontAttributes="Bold"
+                            Clicked="OnExportExcelClicked"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- آمار و جستجو با هم در یک ردیف -->
+        <Frame Grid.Row="2"
+               BackgroundColor="White"
+               CornerRadius="10"
+               Padding="8"
+               HasShadow="True">
+            <Grid ColumnDefinitions="*,*,2*" ColumnSpacing="8">
+                <Label x:Name="TotalCountLabel"
+                       Text="کل: 0"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="#333333"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+                <Label x:Name="TodayCountLabel"
+                       Text="امروز: 0"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="#28A745"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+                <SearchBar x:Name="LogSearchBar"
+                           Placeholder="جستجو در لاگ‌ها..."
+                           BackgroundColor="#F0F0F0"
+                           HeightRequest="35"
+                           VerticalOptions="Center"/>
+            </Grid>
+        </Frame>
+
+        <!-- لیست لاگ‌ها -->
+        <Frame Grid.Row="3"
+               BackgroundColor="White"
+               CornerRadius="10"
+               Padding="5"
+               HasShadow="True">
+            
+            <CollectionView x:Name="LogsCollectionView">
+                
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="20">
+                        <Label Text="📭 هیچ لاگی یافت نشد"
+                               FontSize="14"
+                               TextColor="#666666"
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BorderColor="#E0E0E0"
+                               CornerRadius="6"
+                               Padding="8"
+                               Margin="0,3"
+                               HasShadow="False"
+                               BackgroundColor="White">
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                 ColumnSpacing="8">
+
+                                <Label Grid.Column="0"
+                                       Text="{Binding ActionIcon}"
+                                       FontSize="24"
+                                       VerticalOptions="Center"
+                                       WidthRequest="40"/>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Action}"
+                                           FontSize="12"
+                                           FontAttributes="Bold"
+                                           TextColor="#333333"
+                                           LineBreakMode="WordWrap"
+                                           MaxLines="2"/>
+                                    <HorizontalStackLayout Spacing="8">
+                                        <Label Text="{Binding UserName}"
+                                               FontSize="10"
+                                               TextColor="#512BD4"/>
+                                        <Label Text="{Binding ActionType}"
+                                               FontSize="10"
+                                               TextColor="#888888"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Grid.Column="2" Spacing="2">
+                                    <Label Text="{Binding PersianLogDate}"
+                                           FontSize="10"
+                                           FontAttributes="Bold"
+                                           TextColor="#666666"
+                                           HorizontalOptions="End"/>
+                                    <Label Text="{Binding IPAddress}"
+                                           FontSize="9"
+                                           TextColor="#999999"
+                                           HorizontalOptions="End"/>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </Frame>
+
+    </Grid>
+</ContentPage>

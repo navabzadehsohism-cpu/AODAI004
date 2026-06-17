@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AODAI004.Views.LoginPage"
+             BackgroundColor="White"
+             FlowDirection="RightToLeft">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" 
+                             Padding="30,50" 
+                             VerticalOptions="Center">
+
+            <Label Text="سامانه بازرگانی AODAI"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#512BD4"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,40"/>
+
+            <Label Text="ورود به سیستم"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#333333"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20"/>
+
+            <Label Text="نام کاربری"
+                   FontSize="14"
+                   TextColor="#333333"/>
+            <Entry x:Name="UsernameEntry" 
+                   Placeholder="نام کاربری خود را وارد کنید"
+                   PlaceholderColor="#999999"
+                   BackgroundColor="#F5F5F5"
+                   TextColor="#222222"
+                   HeightRequest="50"
+                   FontSize="16"/>
+
+            <Label Text="رمز عبور"
+                   FontSize="14"
+                   TextColor="#333333"
+                   Margin="0,20,0,0"/>
+            <Entry x:Name="PasswordEntry"
+                   Placeholder="رمز عبور خود را وارد کنید"
+                   PlaceholderColor="#999999"
+                   BackgroundColor="#F5F5F5"
+                   TextColor="#222222"
+                   HeightRequest="50"
+                   FontSize="16"
+                   IsPassword="True"/>
+
+            <Button Text="ورود"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    FontSize="18"
+                    HeightRequest="55"
+                    CornerRadius="10"
+                    Margin="0,30,0,0"
+                    Clicked="OnLoginClicked"/>
+
+            <Label x:Name="ErrorMessageLabel"
+                   Text=""
+                   TextColor="#DC3545"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   IsVisible="False"/>
+
+            <Label x:Name="ConnectionStatusLabel"
+                   Text=""
+                   FontSize="12"
+                   TextColor="#666666"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

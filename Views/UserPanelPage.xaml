@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AODAI004.Views.UserPanelPage"
+             Title="پنل کاربری"
+             BackgroundColor="#F0F0F0"
+             FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto"
+          Padding="10"
+          RowSpacing="10">
+
+        <Frame Grid.Row="0"
+               BackgroundColor="#512BD4"
+               CornerRadius="10"
+               Padding="15"
+               HasShadow="False">
+            <VerticalStackLayout>
+                <Label Text="📱 پنل کاربری" 
+                       TextColor="White" 
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+                <Label x:Name="WelcomeLabel" 
+                       Text="" 
+                       TextColor="#D4D4FF" 
+                       FontSize="14"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Grid.Row="1"
+               BackgroundColor="White"
+               CornerRadius="10"
+               Padding="8"
+               HasShadow="True">
+            <SearchBar x:Name="MenuSearchBar"
+                       Placeholder="🔍 جستجو در منوها..."
+                       BackgroundColor="#F5F5F5"
+                       TextColor="Black"
+                       PlaceholderColor="#888888"
+                       HeightRequest="45"
+                       TextChanged="OnMenuSearchTextChanged"/>
+        </Frame>
+
+        <Frame Grid.Row="2"
+               BackgroundColor="White"
+               CornerRadius="10"
+               Padding="10"
+               HasShadow="True">
+            <CollectionView x:Name="MenusCollectionView"
+                            ItemsLayout="VerticalGrid, 4"
+                            ItemSizingStrategy="MeasureFirstItem">
+                <CollectionView.EmptyView>
+                    <StackLayout Padding="30">
+                        <Label Text="❌ هیچ منویی یافت نشد"
+                               FontSize="14"
+                               TextColor="#666666"
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="{Binding BackgroundColor}"
+                               CornerRadius="15"
+                               Padding="15"
+                               HasShadow="True"
+                               HeightRequest="120"
+                               Margin="5">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Icon}" 
+                                       FontSize="32" 
+                                       HorizontalOptions="Center"/>
+                                <Label Text="{Binding Title}" 
+                                       FontSize="12" 
+                                       HorizontalOptions="Center" 
+                                       FontAttributes="Bold" 
+                                       TextColor="{Binding TitleColor}"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2"/>
+                                <Label Text="{Binding Subtitle}" 
+                                       FontSize="10" 
+                                       TextColor="{Binding SubtitleColor}" 
+                                       HorizontalOptions="Center" 
+                                       LineBreakMode="TailTruncation"/>
+                            </VerticalStackLayout>
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding TapCommand}"/>
+                            </Frame.GestureRecognizers>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Frame>
+
+        <Button Grid.Row="3"
+                Text="🚪 خروج از سیستم"
+                BackgroundColor="#DC3545"
+                TextColor="White"
+                FontSize="16"
+                CornerRadius="10"
+                HeightRequest="50"
+                Clicked="OnLogoutClicked"/>
+
+    </Grid>
+</ContentPage>

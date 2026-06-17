@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AODAI004.Views.AdminPanelPage"
+             Title="پنل مدیریت"
+             BackgroundColor="#F0F0F0"
+             FlowDirection="RightToLeft">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="10"
+          RowSpacing="10">
+
+        <!-- Header -->
+        <Frame Grid.Row="0"
+               BackgroundColor="#DC3545"
+               CornerRadius="10"
+               Padding="15"
+               HasShadow="False">
+            <VerticalStackLayout>
+                <Label Text="👑 پنل مدیریت سیستم" 
+                       TextColor="White" 
+                       FontSize="20"
+                       FontAttributes="Bold"/>
+                <Label x:Name="WelcomeLabel" 
+                       Text="" 
+                       TextColor="#FFD4D4" 
+                       FontSize="14"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- منوها -->
+        <ScrollView Grid.Row="1">
+            <Grid RowDefinitions="Auto,Auto,Auto"
+                  ColumnDefinitions="*,*"
+                  RowSpacing="10"
+                  ColumnSpacing="10">
+
+                <Frame Grid.Row="0" Grid.Column="0"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       Padding="20"
+                       HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="👥" FontSize="32" HorizontalOptions="Center"/>
+                        <Label Text="مدیریت کاربران" FontSize="16" HorizontalOptions="Center" FontAttributes="Bold" TextColor="#333333"/>
+                        <Label Text="افزودن، ویرایش، حذف کاربر" FontSize="12" TextColor="#666666" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnUsersManagementClicked"/>
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                
+
+                <Frame Grid.Row="1" Grid.Column="0"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       Padding="20"
+                       HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="📋" FontSize="32" HorizontalOptions="Center"/>
+                        <Label Text="مشاهده لاگ‌ها" FontSize="16" HorizontalOptions="Center" FontAttributes="Bold" TextColor="#333333"/>
+                        <Label Text="گزارشات و لاگ‌های سیستم" FontSize="12" TextColor="#666666" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnLogsClicked"/>
+                    </Frame.GestureRecognizers>
+                </Frame>
+
+                <Frame Grid.Row="1" Grid.Column="1"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       Padding="20"
+                       HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="📊" FontSize="32" HorizontalOptions="Center"/>
+                        <Label Text="گزارشات کلان" FontSize="16" HorizontalOptions="Center" FontAttributes="Bold" TextColor="#333333"/>
+                        <Label Text="گزارشات مالی و لجستیک" FontSize="12" TextColor="#666666" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Grid.Row="2" Grid.Column="0"
+                       BackgroundColor="White"
+                       CornerRadius="10"
+                       Padding="20"
+                       HasShadow="True">
+                    <VerticalStackLayout>
+                        <Label Text="⚙️" FontSize="32" HorizontalOptions="Center"/>
+                        <Label Text="تنظیمات سیستم" FontSize="16" HorizontalOptions="Center" FontAttributes="Bold" TextColor="#333333"/>
+                        <Label Text="تنظیمات عمومی و امنیت" FontSize="12" TextColor="#666666" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- جای خالی برای حفظ تقارن -->
+                <Frame Grid.Row="2" Grid.Column="1"
+                       BackgroundColor="#F0F0F0"
+                       CornerRadius="10"
+                       Padding="20"
+                       HasShadow="False"
+                       IsVisible="False">
+                </Frame>
+
+            </Grid>
+        </ScrollView>
+
+        <!-- دکمه خروج در پایین -->
+        <Button Grid.Row="2"
+                Text="🚪 خروج از سیستم"
+                BackgroundColor="#DC3545"
+                TextColor="White"
+                FontSize="16"
+                CornerRadius="10"
+                HeightRequest="50"
+                Clicked="OnLogoutClicked"/>
+
+    </Grid>
+</ContentPage>
